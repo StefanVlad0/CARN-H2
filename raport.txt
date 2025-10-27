@@ -1,0 +1,15 @@
+Configuration 1:
+Used the following data augmentations RandomRotation(10 degrees), RandomAffine(translate=0.1), and ColorJitter.
+Batch size 128, optimizer SGD(lr=0.003, momentum=0.9, weight_decay=1e-3),
+scheduler CosineAnnealingLR for 30 epochs, and TTA with rotations and horizontal flip.
+-> Result: 0.64280
+
+On configuration 2, I changed only the optimizer to AdamW(lr=0.001, weight_decay=1e-2).
+-> The result improved: 0.68390
+
+Then, on configuration 3, I added warmup + cosine scheduler combination for 30 epochs (3 warmup).
+-> Result improved again: 0.70920
+
+Finally, configuration 4:
+Modified augmentations to RandomRotation(15 degrees) and added RandomPerspective(0.2, p=0.3).
+-> Result slightly decreased: 0.70340
